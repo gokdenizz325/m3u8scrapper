@@ -1,20 +1,18 @@
 {
   "sites": [
-    {
-      "url": "https://ardaspor43.top/",
-      "name": "Site1",
-      "label": "Example Channel 1",
-      "mode": "browser",
-      "wait": 12,
-      "play": [
-        "video",
-        ".play-btn",
-        "[class*='play']",
-        "button"
-      ],
-      "link_selector": "a.channel-link",
-      "max_videos": 10
-    },
+{
+  "url": "https://ardaspor43.top",
+  "name": "ArdaSpor",
+  "mode": "browser",
+  "wait": 10,
+  "play": [
+    "video",
+    ".play-btn",
+    "[class*='play']"
+  ],
+  "link_selector": "a[href*='/channel/']",
+  "max_videos": 5
+},
     {
       "url": "https://www.example-streaming-site2.com",
       "name": "Site2",
