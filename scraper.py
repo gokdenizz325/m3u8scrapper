@@ -1,25 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sites.json icindeki sayfalari tarar, m3u8 kaynaklarini bulur,
-docs/streams.json icine biriktirir. GitHub Actions ile calisir.
-
-Iki mod:
-  browser = gercek Chromium acar, oynat'a tiklar, agdaki m3u8 isteklerini yakalar
-  http    = sadece statik HTML/JSON taramasi (hizli, yedek)
+"""
+m3u8scrapper - Geliştirilmiş Versiyon
+sites.json icindeki sayfalari tarar, m3u8 kaynaklarini bulur,
+docs/streams.json icine biriktirir.
 """
 
-import base64, json, os, re, time
-from concurrent.futures import ThreadPoolExecutor
+import base64
+import json
+import os
+import re
+import time
+import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qsl, urlencode
 
 import requests
 
+# Playwright opsiyonel
 try:
     from playwright.sync_api import sync_playwright
     HAS_PW = True
 except ImportError:
     HAS_PW = False
 
+# ---------- Yapılandırma ----------
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITES_PATH = os.path.join(ROOT, "sites.json")
 OUT_PATH = os.path.join(ROOT, "docs", "streams.json")
@@ -29,20 +34,23 @@ MAX_DEPTH = 2
 MAX_PER_SITE = 400
 MAX_KEEP = 5000
 PAGE_BUDGET = 150       # site basina saniye butcesi
+REQUEST_TIMEOUT = 20
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
+# Token anahtarları: Bu parametreler URL değişse de yayının aynı olduğunu varsayar
 TOKEN_KEYS = {"token", "t", "sig", "signature", "expires", "expire", "exp",
               "e", "hash", "h", "key", "auth", "ts", "time", "_", "v",
-              "st", "hdnts", "wmsauthsign", "wmsauthsign"}
+              "st", "hdnts", "wmsauthsign"}
 
+# Regex'ler
 M3U8_ABS = re.compile(r"""https?://[^\s"'`<>\\]+?\.m3u8[^\s"'`<>\\]*""", re.I)
 M3U8_REL = re.compile(r"""["']([^"'\s<>\\]+?\.m3u8[^"'\s<>\\]*)["']""", re.I)
 IFRAME_RE = re.compile(r"""<iframe[^>]+?src\s*=\s*["']([^"']+)["']""", re.I)
 B64_RE = re.compile(r"""["']([A-Za-z0-9+/]{48,}={0,2})["']""")
 
-# Oynat butonu olabilecek yaygin seciciler
+# Oynat butonu selector'ları
 DEFAULT_PLAY = [
     "video", ".vjs-big-play-button", ".jw-icon-display", ".flowplayer",
     ".play-btn", ".play-button", ".player-play", "[class*='play']",
@@ -54,8 +62,12 @@ Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
 window.open = (u) => { window.location.href = u || window.location.href; return window; };
 """
 
+# Logging ayarı
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-# ---------- ortak yardimcilar ----------
+
+# ---------- Yardımcı Fonksiyonlar ----------
 
 def make_session():
     s = requests.Session()
@@ -66,18 +78,28 @@ def make_session():
     })
     return s
 
-
-def fetch_text(session, url, referer=None, timeout=20):
-    h = {"Referer": referer} if referer else {}
-    r = session.get(url, timeout=timeout, headers=h, allow_redirects=True)
-    if r.status_code >= 400:
-        return None
-    if r.encoding is None:
-        r.encoding = r.apparent_encoding or "utf-8"
-    return r.text[:4_000_000]
-
+def fetch_text(session, url, referer=None, timeout=REQUEST_TIMEOUT, retries=2):
+    """Hata yönetimi eklenmiş fetch fonksiyonu."""
+    last_exception = None
+    for attempt in range(retries):
+        try:
+            h = {"Referer": referer} if referer else {}
+            r = session.get(url, timeout=timeout, headers=h, allow_redirects=True)
+            if r.status_code >= 400:
+                logger.warning(f"HTTP {r.status_code} for {url}")
+                return None
+            if r.encoding is None:
+                r.encoding = r.apparent_encoding or "utf-8"
+            return r.text[:4_000_000]
+        except Exception as exc:
+            last_exception = exc
+            if attempt < retries - 1:
+                time.sleep(1)
+    logger.error(f"Failed to fetch {url}: {last_exception}")
+    return None
 
 def probe(session, url, referer=None):
+    """M3U8 dosyasının canlı olup olmadığını kontrol eder."""
     try:
         h = {"Referer": referer} if referer else {}
         r = session.get(url, timeout=15, headers=h, stream=True)
@@ -87,10 +109,10 @@ def probe(session, url, referer=None):
     except Exception:
         return False
 
-
 def candidates_from_text(text, base):
     if not text:
         return set()
+    # Escape karakterlerini temizle
     t = text.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
     found = set(M3U8_ABS.findall(t)) | set(M3U8_REL.findall(t))
     out = set()
@@ -103,10 +125,10 @@ def candidates_from_text(text, base):
             out.add(full)
     return out
 
-
 def base64_hits(text, base):
     out = set()
     for blob in B64_RE.findall(text or ""):
+        # Base64 URL'ler genellikle aHR0c (http) ile başlar
         if "aHR0c" not in blob[:16]:
             continue
         try:
@@ -116,13 +138,12 @@ def base64_hits(text, base):
         out |= candidates_from_text(dec, base)
     return out
 
-
 def stream_key(url):
+    """Token'ları filtreleyerek benzersiz bir anahtar oluşturur."""
     p = urlparse(url)
     params = sorted((k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
                     if k.lower() not in TOKEN_KEYS)
     return urlunparse((p.scheme, p.netloc.lower(), p.path, "", urlencode(params), ""))
-
 
 def harvest_html(html, base, hits):
     urls = candidates_from_text(html, base)
@@ -132,7 +153,7 @@ def harvest_html(html, base, hits):
         hits.setdefault(stream_key(u), (u, base))
 
 
-# ---------- mod 1: statik http ----------
+# ---------- Mod 1: Statik HTTP ----------
 
 def scan_site_http(session, site):
     name = site.get("name") or urlparse(site["url"]).netloc
@@ -146,11 +167,8 @@ def scan_site_http(session, site):
         if page in seen:
             continue
         seen.add(page)
-        try:
-            html = fetch_text(session, page, referer=start)
-        except Exception as exc:
-            print(f"  ! {page} -> {exc}")
-            continue
+        
+        html = fetch_text(session, page, referer=start)
         if not html:
             continue
 
@@ -161,29 +179,34 @@ def scan_site_http(session, site):
                 nxt = urljoin(page, src.strip())
                 if urlparse(nxt).scheme in ("http", "https") and nxt not in seen:
                     queue.append((nxt, depth + 1))
-        time.sleep(0.4)
+        time.sleep(0.4) # Rate limiting
 
-    print(f"  {name} [http]: {len(seen)} sayfa, {len(hits)} m3u8")
+    logger.info(f"  {name} [http]: {len(seen)} sayfa, {len(hits)} m3u8")
     return name, list(hits.values())
 
 
-# ---------- mod 2: gercek tarayici + ag dinleme ----------
+# ---------- Mod 2: Tarayıcı (Playwright) ----------
 
 class NetSniff:
-    """Bir sayfadaki m3u8 isteklerini VE api cevaplarini yakalar."""
+    """Bir sayfadaki m3u8 isteklerini ve api cevaplarini yakalar."""
 
     def __init__(self, page, hits):
-        self.page, self.hits, self.responses = page, hits, []
+        self.page = page
+        self.hits = hits
+        self.responses = []
+        self._on_request = self._handle_request
+        self._on_response = self._handle_response
         page.on("request", self._on_request)
         page.on("response", self._on_response)
 
     def _add(self, url, src):
         if not url or url.startswith("blob:"):
             return
+        # URL içindeki m3u8'leri yakala
         for u in candidates_from_text(url, src or self.page.url):
             self.hits.setdefault(stream_key(u), (u, src or self.page.url))
 
-    def _on_request(self, req):
+    def _handle_request(self, req):
         try:
             if ".m3u8" in req.url.lower():
                 try:
@@ -194,28 +217,43 @@ class NetSniff:
         except Exception:
             pass
 
-    def _on_response(self, resp):
+    def _handle_response(self, resp):
         try:
+            # Sadece ilgili kaynak tiplerini yakala
             if resp.request.resource_type in ("xhr", "fetch", "document") and len(self.responses) < 250:
                 self.responses.append(resp)
         except Exception:
             pass
 
     def drain(self):
+        # Biriken response'ları işle
         while self.responses:
             resp = self.responses.pop(0)
             try:
                 ct = (resp.headers or {}).get("content-type", "").lower()
-                if not any(k in ct for k in ("json", "javascript", "mpegurl",
-                                             "text/plain", "octet-stream")):
+                # Sadece metin/json içeriklerini incele
+                if not any(k in ct for k in ("json", "javascript", "mpegurl", "text/plain", "octet-stream")):
                     continue
+                
+                # Çok büyük gövdeleri okuma (performans için)
+                if resp.body_size and resp.body_size > 600_000:
+                    continue
+                    
                 body = resp.text()
-                if body and len(body) < 600_000 and ".m3u8" in body.lower():
+                if body and ".m3u8" in body.lower():
                     self._add(None, resp.url)
                     for u in candidates_from_text(body, resp.url):
                         self.hits.setdefault(stream_key(u), (u, self.page.url))
             except Exception:
                 continue
+
+    def detach(self):
+        """Olay dinleyicilerini kaldır (hafıza kaçağını önle)."""
+        try:
+            self.page.remove_listener("request", self._on_request)
+            self.page.remove_listener("response", self._on_response)
+        except Exception:
+            pass
 
 
 def try_click(page, selectors, limit=4):
@@ -235,7 +273,6 @@ def try_click(page, selectors, limit=4):
             except Exception:
                 continue
     return clicked
-
 
 def harvest_dom(page, hits):
     try:
@@ -257,7 +294,6 @@ def harvest_dom(page, hits):
                 hits.setdefault(stream_key(u), (u, page.url))
     except Exception:
         pass
-
 
 def hrefs_of(page, selector, limit):
     out = []
@@ -297,7 +333,8 @@ def scan_site_browser(pw, site):
     )
     ctx.add_init_script(AUTOPLAY_JS)
     ctx.set_default_timeout(8000)
-    # resim/font yuklemesini kes: hiz
+    
+    # Resim/font yükleme engeli
     ctx.route("**/*", lambda route: route.abort()
               if route.request.resource_type in ("image", "font")
               else route.continue_())
@@ -305,10 +342,11 @@ def scan_site_browser(pw, site):
     try:
         page = ctx.new_page()
         sn = NetSniff(page, hits)
-        print(f"  {name} [browser] aciliyor: {start}")
+        logger.info(f"  {name} [browser] aciliyor: {start}")
         page.goto(start, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
         sn.drain()
+        
         try:
             harvest_html(page.content(), page.url, hits)
         except Exception:
@@ -318,14 +356,14 @@ def scan_site_browser(pw, site):
         page.wait_for_timeout(wait_ms)
         sn.drain()
         harvest_dom(page, hits)
-        print(f"    tiklandi: {n}, simdiye kadar: {len(hits)} m3u8")
+        logger.info(f"    tiklandi: {n}, simdiye kadar: {len(hits)} m3u8")
 
-        # kanal listesi varsa detay sayfalarina gir
+        # Kanal listesi varsa detay sayfalarina gir
         sel, maxv = site.get("link_selector"), int(site.get("max_videos", 0))
         if sel and maxv:
             for href in hrefs_of(page, sel, maxv):
                 if time.time() > deadline:
-                    print("    sure butcesi doldu")
+                    logger.info("    sure butcesi doldu")
                     break
                 p2 = ctx.new_page()
                 sn2 = NetSniff(p2, hits)
@@ -337,122 +375,11 @@ def scan_site_browser(pw, site):
                     p2.wait_for_timeout(wait_ms)
                     sn2.drain()
                     harvest_dom(p2, hits)
-                    print(f"    detay: {href} -> {len(hits)} m3u8")
+                    logger.info(f"    detay: {href} -> {len(hits)} m3u8")
                 except Exception as exc:
-                    print(f"    ! {href} -> {exc}")
+                    logger.error(f"    ! {href} -> {exc}")
                 finally:
+                    sn2.detach() # Önemli: Listener'ları kaldır
                     p2.close()
-    finally:
-        ctx.close()
-        browser.close()
-
-    print(f"  {name} [browser]: toplam {len(hits)} m3u8")
-    return name, list(hits.values())
-
-
-def collect(session, pw, site):
-    mode = str(site.get("mode") or "browser").lower()
-    if mode in ("browser", "both") and pw is not None:
-        try:
-            name, results = scan_site_browser(pw, site)
-            if results or mode != "both":
-                return name, results
-        except Exception as exc:
-            print(f"  browser hatasi ({site.get('url')}): {exc}")
-    return scan_site_http(session, site)
-
-
-# ---------- kayit + bildirim ----------
-
-def check_all(records, session):
-    def job(r):
-        r["alive"] = probe(session, r["url"], referer=r.get("page"))
-        return r
-    if records:
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            list(ex.map(job, records))
-
-
-def notify(new_records):
-    token = os.environ.get("TG_TOKEN", "").strip()
-    chat = os.environ.get("TG_CHAT", "").strip()
-    if not (token and chat and new_records):
-        return
-    lines = [f"Yeni yayin: {len(new_records)} adet"]
-    for r in new_records[:15]:
-        lines.append(f"- {r['site']}: {r['url']}")
-        if len("\n".join(lines)) > 3500:
-            break
-    try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      data={"chat_id": chat, "text": "\n".join(lines),
-                            "disable_web_page_preview": "true"}, timeout=20)
-    except Exception as exc:
-        print("telegram hatasi:", exc)
-
-
-def main():
-    with open(SITES_PATH, encoding="utf-8") as f:
-        sites = json.load(f).get("sites", [])
-
-    prev = {}
-    if os.path.exists(OUT_PATH):
-        try:
-            with open(OUT_PATH, encoding="utf-8") as f:
-                prev = {s["key"]: s for s in json.load(f).get("streams", [])}
-        except Exception as exc:
-            print("eski veri okunamadi:", exc)
-
-    session = make_session()
-    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    found, new_records = {}, []
-
-    def merge(name, results, site):
-        for url, page in results:
-            key = stream_key(url)
-            rec = found.get(key)
-            if rec is None:
-                old = prev.get(key, {})
-                rec = {
-                    "key": key, "site": name, "name": site.get("label", ""),
-                    "url": url, "page": page,
-                    "first_seen": old.get("first_seen", now),
-                    "last_seen": now, "alive": False,
-                    "hits": old.get("hits", 0) + 1,
-                }
-                found[key] = rec
-                if not old:
-                    new_records.append(rec)
-            else:
-                rec["url"] = url
-                rec["last_seen"] = now
-
-    if HAS_PW:
-        with sync_playwright() as pw:
-            for site in sites:
-                name, results = collect(session, pw, site)
-                merge(name, results, site)
-    else:
-        print("playwright yok, sadece http modu")
-        for site in sites:
-            name, results = collect(session, None, site)
-            merge(name, results, site)
-
-    print(f"canlilik kontrolu: {len(found)} link")
-    check_all(list(found.values()), session)
-
-    for key, old in prev.items():
-        found.setdefault(key, old)
-
-    streams = sorted(found.values(), key=lambda r: r.get("first_seen", ""), reverse=True)[:MAX_KEEP]
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump({"updated_at": now, "count": len(streams), "streams": streams},
-                  f, ensure_ascii=False, indent=1)
-
-    notify(new_records)
-    print(f"bitti. toplam {len(streams)} kayit, {len(new_records)} yeni.")
-
-
-if __name__ == "__main__":
-    main()
+                    
+       
