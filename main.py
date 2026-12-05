@@ -311,10 +311,11 @@ def scan_site_browser(pw, site):
         page = ctx.new_page()
         sn = NetSniff(page, hits)
         print(f"  {name} [browser] açılıyor: {start}")
-                page.goto(start, wait_until="domcontentloaded", timeout=45000)
+        
+        # Sayfayı yükle
+        page.goto(start, wait_until="domcontentloaded", timeout=45000)
         
         # Cloudflare veya benzeri anti-bot korumalarını bekle
-        # Sayfa içeriğinde "Checking your browser" veya "Just a moment" araması
         try:
             page.wait_for_function(
                 "() => !document.body.innerText.includes('Just a moment') && "
@@ -325,6 +326,7 @@ def scan_site_browser(pw, site):
             pass # 15 saniye geçtiyse devam et
 
         page.wait_for_timeout(2500)
+        sn.drain()
         
         try:
             harvest_html(page.content(), page.url, hits)
