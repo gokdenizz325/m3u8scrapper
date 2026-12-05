@@ -227,29 +227,23 @@ class NetSniff:
         while self.responses:
             resp = self.responses.pop(0)
             try:
-                # Content-Type kontrolü
                 ct = (resp.headers or {}).get("content-type", "").lower()
                 
                 # 1. Durum: Response doğrudan bir M3U8 dosyasıysa
-                if "mpegurl" in ct or "text/plain" in ct or resp.url.lower().endswith(".m3u8"):
+                if "mpegurl" in ct or resp.url.lower().endswith(".m3u8"):
+                    # URL'yi kaydet
                     self.hits.setdefault(stream_key(resp.url), (resp.url, self.page.url))
                     continue
 
                 # 2. Durum: Response bir JSON/JS ise, içindeki m3u8 linklerini ara
-                if any(k in ct for k in ("json", "javascript")):
+                if any(k in ct for k in ("json", "javascript", "text/plain")):
                     body = resp.text()
-                    if body and len(body) < 600_000 and ".m3u8" in body.lower():
+                    if body and len(body) < 600_000:
+                        # Body'de ".m3u8" geçen kısımları bul
                         for u in candidates_from_text(body, resp.url):
-                            self.hits.setdefault(stream_key(u), (u, self.page.url))
-            except Exception:
-                continue
-
-                # Eğer response bir JSON/JS ise, içindeki m3u8 linklerini ara
-                if any(k in ct for k in ("json", "javascript")):
-                    body = resp.text()
-                    if body and len(body) < 600_000 and ".m3u8" in body.lower():
-                        for u in candidates_from_text(body, resp.url):
-                            self.hits.setdefault(stream_key(u), (u, self.page.url))
+                            # Sadece m3u8 uzantılı olanları kaydet
+                            if u.lower().endswith(".m3u8") or ".m3u8" in u.lower():
+                                self.hits.setdefault(stream_key(u), (u, self.page.url))
             except Exception:
                 continue
 
