@@ -5,7 +5,7 @@
       "name": "Site1",
       "label": "Example Channel 1",
       "mode": "browser",
-      "wait": 6,
+      "wait": 12,
       "play": [
         "video",
         ".play-btn",
