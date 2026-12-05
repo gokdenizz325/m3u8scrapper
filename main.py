@@ -207,14 +207,22 @@ class NetSniff:
         while self.responses:
             resp = self.responses.pop(0)
             try:
-                # Content-Type kontrolü: m3u8 dosyaları genellikle application/x-mpegurl veya text/plain
+                # Content-Type kontrolü
                 ct = (resp.headers or {}).get("content-type", "").lower()
-                # Eğer response bir M3U8 dosyasıysa (header'dan anlaşılıyorsa)
+                
+                # 1. Durum: Response doğrudan bir M3U8 dosyasıysa
                 if "mpegurl" in ct or "text/plain" in ct or resp.url.lower().endswith(".m3u8"):
-                     # Body'de m3u8 satırları aramak yerine, URL'yi doğrudan kaydet
-                     # Çünkü bu response zaten m3u8 dosyasının kendisi
-                     self.hits.setdefault(stream_key(resp.url), (resp.url, self.page.url))
-                     continue
+                    self.hits.setdefault(stream_key(resp.url), (resp.url, self.page.url))
+                    continue
+
+                # 2. Durum: Response bir JSON/JS ise, içindeki m3u8 linklerini ara
+                if any(k in ct for k in ("json", "javascript")):
+                    body = resp.text()
+                    if body and len(body) < 600_000 and ".m3u8" in body.lower():
+                        for u in candidates_from_text(body, resp.url):
+                            self.hits.setdefault(stream_key(u), (u, self.page.url))
+            except Exception:
+                continue
 
                 # Eğer response bir JSON/JS ise, içindeki m3u8 linklerini ara
                 if any(k in ct for k in ("json", "javascript")):
