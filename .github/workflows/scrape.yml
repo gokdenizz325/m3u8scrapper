@@ -13,13 +13,20 @@ on:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    # GITHUB_TOKEN'a yetki verme
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0 # Geçmişi tamamen çek (merge çakışmalarını önlemek için)
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
@@ -28,7 +35,6 @@ jobs:
           pip install -r requirements.txt
           
           # Ubuntu 24.04 (Noble) için gerekli sistem kütüphanelerini manuel kur
-          # Bu, playwright install --with-deps'in libasound2 hatasını vermesini engeller
           sudo apt-get update
           sudo apt-get install -y \
             libasound2t64 \
@@ -66,5 +72,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/streams.json
-          git commit -m "Update streams: $GITHUB_SHA" -a || true
+          git diff-index --quiet HEAD || git commit -m "chore: update streams.json [skip ci]"
           git push
