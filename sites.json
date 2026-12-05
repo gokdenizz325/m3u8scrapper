@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {
+      "name": "Site A",
+      "url": "https://ornek-site-a.com/canli-yayinlar",
+      "mode": "browser",
+      "wait": 6
+    },
+    {
+      "name": "Site B",
+      "url": "https://ornek-site-b.net/",
+      "mode": "browser",
+      "play": [".vjs-big-play-button", ".play-btn", "video"],
+      "link_selector": ".channel-card a, a[href*='/canli/']",
+      "max_videos": 6,
+      "wait": 4
+    },
+    {
+      "name": "Hizli Site C",
+      "url": "https://site-c.com/yayinlar",
+      "mode": "http"
+    }
+  ]
+}
