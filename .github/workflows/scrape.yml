@@ -1,0 +1,43 @@
+name: M3U8 Scraper
+
+on:
+  schedule:
+    # Her saat başı çalıştır (Cron: 0 */1 * * *)
+    - cron: '0 * * * *'
+  # Elle başlatmak istersen
+  workflow_dispatch:
+  # Kod güncellenince test etmek için
+  push:
+    branches: [ main ]
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Run Scraper
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python main.py
+
+      - name: Commit new streams
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/streams.json
+          git commit -m "Update streams: $GITHUB_SHA" -a || true
+          git push
