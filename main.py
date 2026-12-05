@@ -233,7 +233,6 @@ class NetSniff:
                 
                 # 1. Durum: Response doğrudan bir M3U8 dosyasıysa
                 if "mpegurl" in ct or resp.url.lower().endswith(".m3u8"):
-                    # URL'yi kaydet
                     self.hits.setdefault(stream_key(resp.url), (resp.url, self.page.url))
                     continue
 
@@ -241,11 +240,29 @@ class NetSniff:
                 if any(k in ct for k in ("json", "javascript", "text/plain")):
                     body = resp.text()
                     if body and len(body) < 600_000:
-                        # Body'de ".m3u8" geçen kısımları bul
+                        # A. Regex ile .m3u8 araması
                         for u in candidates_from_text(body, resp.url):
-                            # Sadece m3u8 uzantılı olanları kaydet
-                            if u.lower().endswith(".m3u8") or ".m3u8" in u.lower():
+                            if ".m3u8" in u.lower():
                                 self.hits.setdefault(stream_key(u), (u, self.page.url))
+                        
+                        # B. JSON yapılarında "source", "file", "url" anahtarlarını ara
+                        # Bu, gizli API'lerden gelen linkleri yakalar
+                        try:
+                            data = json.loads(body)
+                            # Eğer liste ise
+                            if isinstance(data, list):
+                                for item in data:
+                                    if isinstance(item, dict):
+                                        for key in ["source", "file", "url", "stream", "hls"]:
+                                            if key in item and isinstance(item[key], str) and ".m3u8" in item[key].lower():
+                                                self.hits.setdefault(stream_key(item[key]), (item[key], self.page.url))
+                            # Eğer dict ise
+                            elif isinstance(data, dict):
+                                for key in ["source", "file", "url", "stream", "hls"]:
+                                    if key in data and isinstance(data[key], str) and ".m3u8" in data[key].lower():
+                                        self.hits.setdefault(stream_key(data[key]), (data[key], self.page.url))
+                        except Exception:
+                            pass # JSON parse hatası olursa yoksay
             except Exception:
                 continue
 
