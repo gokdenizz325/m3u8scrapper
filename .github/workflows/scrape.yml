@@ -26,7 +26,8 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          playwright install --with-deps chromium
+                    # Önce sistem bağımlılıklarını kur, sonra tarayıcıyı indir
+          playwright install --with-deps --force chromium
 
       - name: Run Scraper
         env:
