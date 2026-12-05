@@ -107,7 +107,7 @@ def candidates_from_text(text, base):
             u = "https:" + u
         full = urljoin(base, u)
         if urlparse(full).scheme in ("http", "https"):
-            # Sadece m3u8 uzantılı olanları ekle
+            # Sadece m3u8 içeren URL'leri ekle (uzantı şartı kaldırıldı, çünkü bazen .m3u8?token= şeklinde gelir)
             if ".m3u8" in full.lower():
                 out.add(full)
     return out
