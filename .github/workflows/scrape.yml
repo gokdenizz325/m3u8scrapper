@@ -2,7 +2,7 @@ name: M3U8 Scraper
 
 on:
   schedule:
-    # Her saat başı çalıştır (Cron: 0 */1 * * *)
+    # Her saat başı çalıştır
     - cron: '0 * * * *'
   # Elle başlatmak istersen
   workflow_dispatch:
@@ -26,8 +26,34 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-                    # Önce sistem bağımlılıklarını kur, sonra tarayıcıyı indir
-          playwright install --with-deps --force chromium
+          
+          # Ubuntu 24.04 (Noble) için gerekli sistem kütüphanelerini manuel kur
+          # Bu, playwright install --with-deps'in libasound2 hatasını vermesini engeller
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2t64 \
+            libatk1.0-0t64 \
+            libatk-bridge2.0-0t64 \
+            libcups2t64 \
+            libdbus-1-3 \
+            libdrm2 \
+            libgbm1 \
+            libglib2.0-0t64 \
+            libnspr4 \
+            libnss3 \
+            libx11-6 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxext6 \
+            libxfixes3 \
+            libxkbcommon0 \
+            libxrandr2 \
+            libpango-1.0-0 \
+            libcairo2 \
+            libatspi2.0-0t64
+            
+          # Tarayıcıyı indir (bağımlılıklar zaten kuruldu)
+          playwright install chromium
 
       - name: Run Scraper
         env:
