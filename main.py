@@ -407,4 +407,54 @@ def main():
             print("eski veri okunamadi:", exc)
 
     session = make_session()
-    now =
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    found, new_records = {}, []
+
+    def merge(name, results, site):
+        for url, page in results:
+            key = stream_key(url)
+            rec = found.get(key)
+            if rec is None:
+                old = prev.get(key, {})
+                rec = {
+                    "key": key, "site": name, "name": site.get("label", ""),
+                    "url": url, "page": page,
+                    "first_seen": old.get("first_seen", now),
+                    "last_seen": now, "alive": False,
+                    "hits": old.get("hits", 0) + 1,
+                }
+                found[key] = rec
+                if not old:
+                    new_records.append(rec)
+            else:
+                rec["url"] = url
+                rec["last_seen"] = now
+
+    if HAS_PW:
+        with sync_playwright() as pw:
+            for site in sites:
+                name, results = collect(session, pw, site)
+                merge(name, results, site)
+    else:
+        print("playwright yok, sadece http modu")
+        for site in sites:
+            name, results = collect(session, None, site)
+            merge(name, results, site)
+
+    print(f"canlilik kontrolu: {len(found)} link")
+    check_all(list(found.values()), session)
+
+    for key, old in prev.items():
+        found.setdefault(key, old)
+
+    streams = sorted(found.values(), key=lambda r: r.get("first_seen", ""), reverse=True)[:MAX_KEEP]
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": now, "count": len(streams), "streams": streams},
+                  f, ensure_ascii=False, indent=1)
+
+    notify(new_records)
+    print(f"bitti. toplam {len(streams)} kayit, {len(new_records)} yeni.")
+
+if __name__ == "__main__":
+    main()
