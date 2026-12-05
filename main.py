@@ -198,7 +198,27 @@ class NetSniff:
 
     def _on_response(self, resp):
         try:
-            if resp.request.resource_type in ("xhr", "fetch", "document") and len(self.responses) < 250:
+            # Sadece xhr, fetch ve document isteklerini dinle
+            if resp.request.resource_type not in ("xhr", "fetch", "document"):
+                return
+            
+            # GÜRÜLTÜ FİLTRESİ: İzleme (Analytics) isteklerini yok say
+            url_lower = resp.url.lower()
+            noise_keywords = [
+                "google-analytics.com", "googletagmanager.com", "facebook.net",
+                "twitter.com/i/config", "doubleclick.net", "scorecardresearch.com",
+                "hotjar.com", "clarity.ms"
+            ]
+            if any(noise in url_lower for noise in noise_keywords):
+                return
+
+            # Sadece JSON, JS, M3U8 veya Text içeren response'ları dinle
+            ct = (resp.headers or {}).get("content-type", "").lower()
+            if not any(k in ct for k in ("json", "javascript", "mpegurl", "text/plain", "octet-stream")):
+                return
+
+            # Çok büyük response'ları dinleme (performans için)
+            if len(self.responses) < 250:
                 self.responses.append(resp)
         except Exception:
             pass
