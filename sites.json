@@ -1,24 +1,26 @@
 {
   "sites": [
     {
-      "name": "Site A",
       "url": "https://ardaspor43.top/",
+      "name": "Site1",
+      "label": "Example Channel 1",
       "mode": "browser",
-      "wait": 6
+      "wait": 6,
+      "play": [
+        "video",
+        ".play-btn",
+        "[class*='play']",
+        "button"
+      ],
+      "link_selector": "a.channel-link",
+      "max_videos": 10
     },
     {
-      "name": "Site B",
-      "url": "https://ornek-site-b.net/",
-      "mode": "browser",
-      "play": [".vjs-big-play-button", ".play-btn", "video"],
-      "link_selector": ".channel-card a, a[href*='/canli/']",
-      "max_videos": 6,
-      "wait": 4
-    },
-    {
-      "name": "Hizli Site C",
-      "url": "https://site-c.com/yayinlar",
-      "mode": "http"
+      "url": "https://www.example-streaming-site2.com",
+      "name": "Site2",
+      "label": "Example Channel 2",
+      "mode": "http",
+      "depth": 2
     }
   ]
 }
