@@ -1,5 +1,83 @@
 {
- "updated_at": "2026-12-05T20:01:39Z",
- "count": 0,
- "streams": []
+ "updated_at": "2026-12-05T20:03:22Z",
+ "count": 7,
+ "streams": [
+  {
+   "key": "https://www.google-analytics.com/g/collect?_ee=1&_fv=1&_nsi=1&_p=1796501003061&_s=1&_ss=1&are=1&cid=1794051788.1796501003&dl=https%3A%2F%2Fardaspor43.top%2F&dma=0&dt=ArdaSpor+TV+-+Canl%C4%B1+Ma%C3%A7+%C4%B0zle%2C+Bedava+Bein+Sports+%C4%B0zle&en=page_view&frm=0&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za208zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=4&sct=1&seg=0&sid=1796501003&sr=1366x800&tag_exp=115616986~115938466~115938468~120213116~120385423~123785234~124324574~124324582~124334915~124706729~124706737&tfd=1009&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VVX94P8B7G&gtm=45je6c21v879690949za208zd879690949xf1&_p=1796501003061&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1794051788.1796501003&frm=0&ngs=1&pscdl=noapi&rcb=4&sr=1366x800&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr&_s=1&tag_exp=115616986~115938466~115938468~120213116~120385423~123785234~124324574~124324582~124334915~124706729~124706737&sid=1796501003&sct=1&seg=0&dl=https%3A%2F%2Fardaspor43.top%2F&dt=ArdaSpor%20TV%20-%20Canl%C4%B1%20Ma%C3%A7%20%C4%B0zle%2C%20Bedava%20Bein%20Sports%20%C4%B0zle&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1009",
+   "page": "https://ardaspor43.top/",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://www.google-analytics.com/g/collect?_ee=1&_eu=AAAAAAQ&_p=1796501003429&_s=1&are=1&cid=1794051788.1796501003&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbein-sports-1&dma=0&dr=https%3A%2F%2Fardaspor43.top%2F&dt=&en=page_view&frm=1&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za208zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=8&sct=1&seg=1&sid=1796501003&sr=1366x800&tag_exp=115616985~115938465~115938469~120213116~120385423~121284208~124324574~124324582~124664543&tfd=499&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VVX94P8B7G&gtm=45je6c21v879690949za208zd879690949xf1&_p=1796501003429&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1794051788.1796501003&frm=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x800&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385423~121284208~124324574~124324582~124664543&sid=1796501003&sct=1&seg=1&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbein-sports-1&dr=https%3A%2F%2Fardaspor43.top%2F&dt=&en=page_view&_ee=1&tfd=499",
+   "page": "https://ardaspor43.top/",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://lpgs.chatbro.com/g",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://lpgs.chatbro.com/g",
+   "page": "https://ardaspor43.top/",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://ardaspor43.top/cdn-cgi/rum",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://ardaspor43.top/cdn-cgi/rum?",
+   "page": "https://ardaspor43.top/",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://www.google-analytics.com/g/collect?_ee=1&_eu=AAAAAAQ&_p=1796501006459&_s=1&are=1&cid=1794051788.1796501003&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbrentford-manchester-city-futbol-tr&dma=0&dr=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dt=&en=page_view&frm=1&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za208zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=9&sct=1&seg=1&sid=1796501003&sr=1366x800&tag_exp=115938466~115938468~120213116~120385422~123785234~124324574~124324582~124334915~124689246&tfd=449&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VVX94P8B7G&gtm=45je6c21v879690949za208zd879690949xf1&_p=1796501006459&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1794051788.1796501003&frm=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x800&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr&_s=1&tag_exp=115938466~115938468~120213116~120385422~123785234~124324574~124324582~124334915~124689246&sid=1796501003&sct=1&seg=1&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbrentford-manchester-city-futbol-tr&dr=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dt=&en=page_view&_ee=1&tfd=449",
+   "page": "https://ardaspor43.top/canli-mac/brentford-manchester-city-futbol-tr",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://www.google-analytics.com/g/collect?_ee=1&_eu=AAAAAAQ&_p=1796501006111&_s=1&are=1&cid=1794051788.1796501003&dl=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dma=0&dr=https%3A%2F%2Fardaspor43.top%2F&dt=Brentford+-+Manchester+City+%7C+Canl%C4%B1+Ma%C3%A7+%C4%B0zle&en=page_view&frm=0&gap.plf=5&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za208zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=3&sct=1&seg=1&sid=1796501003&sr=1366x800&tag_exp=115616985~115938465~115938468~120213116~120385423~123785234~124324574~124324582&tfd=5587&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VVX94P8B7G&gtm=45je6c21v879690949za208zd879690949xf1&_p=1796501006111&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1794051788.1796501003&frm=0&ngs=1&pscdl=noapi&rcb=3&sr=1366x800&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385423~123785234~124324574~124324582&sid=1796501003&sct=1&seg=1&dl=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dr=https%3A%2F%2Fardaspor43.top%2F&dt=Brentford%20-%20Manchester%20City%20%7C%20Canl%C4%B1%20Ma%C3%A7%20%C4%B0zle&en=page_view&_ee=1&gap.plf=5&tfd=5587",
+   "page": "https://ardaspor43.top/canli-mac/brentford-manchester-city-futbol-tr",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  },
+  {
+   "key": "https://www.google-analytics.com/g/collect?_eu=AEAAAAQ&_p=1796501006459&_s=2&ae=a&are=1&cid=1794051788.1796501003&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbrentford-manchester-city-futbol-tr&dma=0&dr=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dt=&en=scroll&epn.percent_scrolled=90&frm=1&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za200zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=9&sct=1&seg=1&sid=1796501003&sr=1366x800&tag_exp=115938466~115938468~120213116~120385422~123785234~124324574~124324582~124334915~124689246&tfd=5451&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
+   "site": "Site1",
+   "name": "Example Channel 1",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VVX94P8B7G&gtm=45je6c21v879690949za200zd879690949xf1&_p=1796501006459&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&are=1&cid=1794051788.1796501003&frm=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x800&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr&_s=2&tag_exp=115938466~115938468~120213116~120385422~123785234~124324574~124324582~124334915~124689246&sid=1796501003&sct=1&seg=1&dl=https%3A%2F%2Fardaspor43.top%2Fchannel%2Fwatch%2Fbrentford-manchester-city-futbol-tr&dr=https%3A%2F%2Fardaspor43.top%2Fcanli-mac%2Fbrentford-manchester-city-futbol-tr&dt=&en=scroll&epn.percent_scrolled=90&tfd=5451",
+   "page": "https://ardaspor43.top/canli-mac/brentford-manchester-city-futbol-tr",
+   "first_seen": "2026-12-05T20:03:22Z",
+   "last_seen": "2026-12-05T20:03:22Z",
+   "alive": false,
+   "hits": 1
+  }
+ ]
 }
