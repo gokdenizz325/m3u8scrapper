@@ -107,7 +107,9 @@ def candidates_from_text(text, base):
             u = "https:" + u
         full = urljoin(base, u)
         if urlparse(full).scheme in ("http", "https"):
-            out.add(full)
+            # Sadece m3u8 uzantılı olanları ekle
+            if ".m3u8" in full.lower():
+                out.add(full)
     return out
 
 def base64_hits(text, base):
