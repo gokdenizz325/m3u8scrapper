@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-07T03:55:00Z",
- "count": 18,
+ "updated_at": "2026-12-07T05:02:33Z",
+ "count": 19,
  "streams": [
+  {
+   "key": "https://edge9.xmediaget.com/hls-live/21216793/1/mediaplaylist.m3u8?ai=5000&av=1&s=cf51550e39225de2a7603750fd5cea9bb1d49960dc9b45fe49b50955e8816597&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge9.xmediaget.com/hls-live/21216793/1/mediaplaylist.m3u8?s=cf51550e39225de2a7603750fd5cea9bb1d49960dc9b45fe49b50955e8816597&t=1796619758877&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/sudurpaschim-province-women--nepal-apf-bayanlar--futbol-2026-12-07",
+   "first_seen": "2026-12-07T05:02:33Z",
+   "last_seen": "2026-12-07T05:02:33Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge9.xmediaget.com/hls-live/21216072/1/mediaplaylist.m3u8?ai=5000&av=1&s=f9a24942b62ec38bf6f9c58c1e79aac821e372bfe4006ffb49caab46d3217af4&ui=0",
    "site": "ArdaSpor",
