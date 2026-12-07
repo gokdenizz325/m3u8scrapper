@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-07T05:02:33Z",
- "count": 19,
+ "updated_at": "2026-12-07T07:08:17Z",
+ "count": 20,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21217200/1/mediaplaylist.m3u8?ai=5000&av=1&s=531c71a8430d114d0f7f0ed1845b5e752fd9788005cdd1dbf394ffc404501169&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21217200/1/mediaplaylist.m3u8?s=531c71a8430d114d0f7f0ed1845b5e752fd9788005cdd1dbf394ffc404501169&t=1796627303194&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/rajamangala-university-of-technology-phra-nakhon-u21-pathumthani-university-u21-futbol-2026-12-07",
+   "first_seen": "2026-12-07T07:08:17Z",
+   "last_seen": "2026-12-07T07:08:17Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge9.xmediaget.com/hls-live/21216793/1/mediaplaylist.m3u8?ai=5000&av=1&s=cf51550e39225de2a7603750fd5cea9bb1d49960dc9b45fe49b50955e8816597&ui=0",
    "site": "ArdaSpor",
