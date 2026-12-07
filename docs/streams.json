@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-07T02:08:45Z",
- "count": 17,
+ "updated_at": "2026-12-07T03:55:00Z",
+ "count": 18,
  "streams": [
+  {
+   "key": "https://edge9.xmediaget.com/hls-live/21216072/1/mediaplaylist.m3u8?ai=5000&av=1&s=f9a24942b62ec38bf6f9c58c1e79aac821e372bfe4006ffb49caab46d3217af4&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge9.xmediaget.com/hls-live/21216072/1/mediaplaylist.m3u8?s=f9a24942b62ec38bf6f9c58c1e79aac821e372bfe4006ffb49caab46d3217af4&t=1796615706628&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/guadalajara-c-f--monterrey-futbol-2026-12-07",
+   "first_seen": "2026-12-07T03:55:00Z",
+   "last_seen": "2026-12-07T03:55:00Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://www.google-analytics.com/g/collect?_ee=1&_fv=1&_nsi=1&_p=1796501704106&_s=1&_ss=1&are=1&cid=301517726.1796501704&dl=https%3A%2F%2Fardaspor43.top%2F&dma=0&dt=ArdaSpor+TV+-+Canl%C4%B1+Ma%C3%A7+%C4%B0zle%2C+Bedava+Bein+Sports+%C4%B0zle&en=page_view&frm=0&gcd=13l3l3l3l1l1&gtm=45je6c21v879690949za208zd879690949xf1&ngs=1&npa=0&pscdl=noapi&rcb=8&sct=1&seg=0&sid=1796501704&sr=1366x800&tag_exp=115938465~115938468~120213116~120385423~124324574~124324582~124334915~124689246&tfd=1877&tid=G-VVX94P8B7G&uaa=x64&uab=64&uafvl=HeadlessChrome%3B125.0.6422.26%7CChromium%3B125.0.6422.26%7CNot.A%252FBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=tr-tr",
    "site": "Site1",
