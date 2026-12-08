@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T14:09:22Z",
- "count": 33,
+ "updated_at": "2026-12-08T15:51:17Z",
+ "count": 34,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21228791/1/mediaplaylist.m3u8?ai=5000&av=1&s=389cc30522eb9035ab490824d961384fff693413b1ce9d5b010744283167c4e5&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21228791/1/mediaplaylist.m3u8?s=389cc30522eb9035ab490824d961384fff693413b1ce9d5b010744283167c4e5&t=1796745085171&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/famalicao-u23-vizela-u23-futbol-2026-12-08",
+   "first_seen": "2026-12-08T15:51:17Z",
+   "last_seen": "2026-12-08T15:51:17Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge2.xmediaget.com/hls-live/21228111/1/mediaplaylist.m3u8?ai=5000&av=1&s=6598d630be12af1fa2e64e54526fe681cb7b10906b90ba3d4b81df33ba9592db&ui=0",
    "site": "ArdaSpor",
