@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T12:57:29Z",
- "count": 32,
+ "updated_at": "2026-12-08T14:09:22Z",
+ "count": 33,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21228111/1/mediaplaylist.m3u8?ai=5000&av=1&s=6598d630be12af1fa2e64e54526fe681cb7b10906b90ba3d4b81df33ba9592db&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21228111/1/mediaplaylist.m3u8?s=6598d630be12af1fa2e64e54526fe681cb7b10906b90ba3d4b81df33ba9592db&t=1796738967322&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/al-raed-al-bukayriyah-futbol-2026-12-08",
+   "first_seen": "2026-12-08T14:09:22Z",
+   "last_seen": "2026-12-08T14:09:22Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge2.xmediaget.com/hls-live/21227134/1/mediaplaylist.m3u8?ai=5000&av=1&s=56d6f28c655bc7790555114b6264279bed380b8e2a9e823147a9887a71026e8e&ui=0",
    "site": "ArdaSpor",
