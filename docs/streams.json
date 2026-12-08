@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T05:50:28Z",
- "count": 27,
+ "updated_at": "2026-12-08T06:55:41Z",
+ "count": 28,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21225525/1/mediaplaylist.m3u8?ai=5000&av=1&s=52079eea181b4bd6070c458e8fbedb0862eb08f7eb30ff24e30b84c6f4e532e1&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21225525/1/mediaplaylist.m3u8?s=52079eea181b4bd6070c458e8fbedb0862eb08f7eb30ff24e30b84c6f4e532e1&t=1796712947551&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/rmutt-u21-silpakorn-university-u21-futbol-2026-12-08",
+   "first_seen": "2026-12-08T06:55:41Z",
+   "last_seen": "2026-12-08T06:55:41Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21224937/1/mediaplaylist.m3u8?ai=5000&av=1&s=4ba9a17351d6076a95ba9b7bad3769ceba918b40457fdedfb5aa7182c1f70ed9&ui=0",
    "site": "ArdaSpor",
