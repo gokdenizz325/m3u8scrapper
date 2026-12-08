@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T21:43:14Z",
- "count": 34,
+ "updated_at": "2026-12-08T22:48:26Z",
+ "count": 35,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21231876/1/mediaplaylist.m3u8?ai=5000&av=1&s=dfc68d13aecc30079b702bdde161d5112b550c3526f4eca149d316a488711b9c&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21231876/1/mediaplaylist.m3u8?s=dfc68d13aecc30079b702bdde161d5112b550c3526f4eca149d316a488711b9c&t=1796770112324&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/atletico-da-mina-mato-grosso-futbol-2026-12-09",
+   "first_seen": "2026-12-08T22:48:26Z",
+   "last_seen": "2026-12-08T22:48:26Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21228791/1/mediaplaylist.m3u8?ai=5000&av=1&s=389cc30522eb9035ab490824d961384fff693413b1ce9d5b010744283167c4e5&ui=0",
    "site": "ArdaSpor",
