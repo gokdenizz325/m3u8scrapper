@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T10:51:00Z",
- "count": 31,
+ "updated_at": "2026-12-08T11:50:01Z",
+ "count": 32,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21227134/1/mediaplaylist.m3u8?ai=5000&av=1&s=56d6f28c655bc7790555114b6264279bed380b8e2a9e823147a9887a71026e8e&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21227134/1/mediaplaylist.m3u8?s=56d6f28c655bc7790555114b6264279bed380b8e2a9e823147a9887a71026e8e&t=1796730607006&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/zangezur-agdas-futbol-2026-12-08",
+   "first_seen": "2026-12-08T11:50:01Z",
+   "last_seen": "2026-12-08T11:50:01Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge2.xmediaget.com/hls-live/21226788/1/mediaplaylist.m3u8?ai=5000&av=1&s=2dfd84688f0dc858a15f81a83a73b92a9fd3c03c5f1c950513f78a1a42e45c68&ui=0",
    "site": "ArdaSpor",
