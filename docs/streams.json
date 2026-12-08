@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T08:21:40Z",
- "count": 29,
+ "updated_at": "2026-12-08T09:57:00Z",
+ "count": 30,
  "streams": [
+  {
+   "key": "https://edge9.xmediaget.com/hls-live/21226417/1/mediaplaylist.m3u8?ai=5000&av=1&s=9f6919f8aaf9901447b898bbfde1a83f2dd557d584f40433ec6f61297c72be2f&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge9.xmediaget.com/hls-live/21226417/1/mediaplaylist.m3u8?s=9f6919f8aaf9901447b898bbfde1a83f2dd557d584f40433ec6f61297c72be2f&t=1796723827469&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/persinga-ngawi-gresik-united-futbol-2026-12-08",
+   "first_seen": "2026-12-08T09:57:00Z",
+   "last_seen": "2026-12-08T09:57:00Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21225912/1/mediaplaylist.m3u8?ai=5000&av=1&s=12c22a6d3bdff50ddcb7bbd636b21d92ec0a47fb14822a5349171c2902338479&ui=0",
    "site": "ArdaSpor",
