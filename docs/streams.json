@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T06:55:41Z",
- "count": 28,
+ "updated_at": "2026-12-08T08:21:40Z",
+ "count": 29,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21225912/1/mediaplaylist.m3u8?ai=5000&av=1&s=12c22a6d3bdff50ddcb7bbd636b21d92ec0a47fb14822a5349171c2902338479&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21225912/1/mediaplaylist.m3u8?s=12c22a6d3bdff50ddcb7bbd636b21d92ec0a47fb14822a5349171c2902338479&t=1796718106737&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/millat-mumbai-port-trust-futbol-2026-12-08",
+   "first_seen": "2026-12-08T08:21:40Z",
+   "last_seen": "2026-12-08T08:21:40Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21225525/1/mediaplaylist.m3u8?ai=5000&av=1&s=52079eea181b4bd6070c458e8fbedb0862eb08f7eb30ff24e30b84c6f4e532e1&ui=0",
    "site": "ArdaSpor",
