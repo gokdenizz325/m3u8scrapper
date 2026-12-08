@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-08T04:54:24Z",
- "count": 26,
+ "updated_at": "2026-12-08T05:50:28Z",
+ "count": 27,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21224937/1/mediaplaylist.m3u8?ai=5000&av=1&s=4ba9a17351d6076a95ba9b7bad3769ceba918b40457fdedfb5aa7182c1f70ed9&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21224937/1/mediaplaylist.m3u8?s=4ba9a17351d6076a95ba9b7bad3769ceba918b40457fdedfb5aa7182c1f70ed9&t=1796709034403&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/ubon-ratchathani-rajabhat-universitesi-buriram-rajabhat-universitesi-futbol-2026-12-08",
+   "first_seen": "2026-12-08T05:50:28Z",
+   "last_seen": "2026-12-08T05:50:28Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21224727/1/mediaplaylist.m3u8?ai=5000&av=1&s=6b49d2f41af4e110c5c78d4f482cf6bc6bbb26749ad3fe9bd37a6d75d4140916&ui=0",
    "site": "ArdaSpor",
