@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-09T08:57:07Z",
- "count": 40,
+ "updated_at": "2026-12-09T10:34:49Z",
+ "count": 41,
  "streams": [
+  {
+   "key": "https://edge9.xmediaget.com/hls-live/21235088/1/mediaplaylist.m3u8?ai=5000&av=1&s=6357b05d9b271f5fc40b3eb9986e09db78513818bbd0cc1c234145f14dd11b3f&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge9.xmediaget.com/hls-live/21235088/1/mediaplaylist.m3u8?s=6357b05d9b271f5fc40b3eb9986e09db78513818bbd0cc1c234145f14dd11b3f&t=1796812495557&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/nakhon-pathom-rajabhat-university-u21-bangkok-university-u21-futbol-2026-12-09",
+   "first_seen": "2026-12-09T10:34:49Z",
+   "last_seen": "2026-12-09T10:34:49Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21234826/1/mediaplaylist.m3u8?ai=5000&av=1&s=5a94684afe8606b7965503e4e00cbb510895e03cc9dce9992cf496352fb01f7b&ui=0",
    "site": "ArdaSpor",
