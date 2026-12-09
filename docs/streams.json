@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-09T21:55:09Z",
- "count": 44,
+ "updated_at": "2026-12-09T22:56:30Z",
+ "count": 45,
  "streams": [
+  {
+   "key": "https://edge9.xmediaget.com/hls-live/21240368/1/mediaplaylist.m3u8?ai=5000&av=1&s=8bdf11698472972498965b790d2fdaed28bd9a3567fb51248d8dc3e16141aea7&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge9.xmediaget.com/hls-live/21240368/1/mediaplaylist.m3u8?s=8bdf11698472972498965b790d2fdaed28bd9a3567fb51248d8dc3e16141aea7&t=1796856996447&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/internacional-u20-bayanlar--fluminense-rj-u20-bayanlar--futbol-2026-12-10",
+   "first_seen": "2026-12-09T22:56:30Z",
+   "last_seen": "2026-12-09T22:56:30Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge9.xmediaget.com/hls-live/21237283/1/mediaplaylist.m3u8?ai=5000&av=1&s=83a73d1e0abe1d51b341c496b484c35cebf63bd6cee521d99bb3f2eedaba4630&ui=0",
    "site": "ArdaSpor",
