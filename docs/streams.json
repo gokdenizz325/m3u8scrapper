@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-10T13:22:27Z",
- "count": 52,
+ "updated_at": "2026-12-10T15:31:22Z",
+ "count": 53,
  "streams": [
+  {
+   "key": "https://edge8.xmediaget.com/hls-live/21246087/1/mediaplaylist.m3u8?ai=5000&av=1&s=3e3de73730d005de434fc328fc72ccf0820b7d5d3e4ad503c8517fe05c1c7559&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge8.xmediaget.com/hls-live/21246087/1/mediaplaylist.m3u8?s=3e3de73730d005de434fc328fc72ccf0820b7d5d3e4ad503c8517fe05c1c7559&t=1796916687473&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/chennaiyin-fc-churchill-brothers-futbol-2026-12-10",
+   "first_seen": "2026-12-10T15:31:22Z",
+   "last_seen": "2026-12-10T15:31:22Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21244920/1/mediaplaylist.m3u8?ai=5000&av=1&s=2138fd8f0721d17c5fb62bc5063b1add4ab517f60667cc2e109a33a8ab4a1688&ui=0",
    "site": "ArdaSpor",
