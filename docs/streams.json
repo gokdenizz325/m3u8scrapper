@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-10T09:52:44Z",
- "count": 50,
+ "updated_at": "2026-12-10T11:27:48Z",
+ "count": 51,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21244248/1/mediaplaylist.m3u8?ai=5000&av=1&s=07d58830fc7a345dde54f0f0759adc9c35494e04194db284c14c4938458f301c&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21244248/1/mediaplaylist.m3u8?s=07d58830fc7a345dde54f0f0759adc9c35494e04194db284c14c4938458f301c&t=1796902075623&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/simal-moik-baku-futbol-2026-12-10",
+   "first_seen": "2026-12-10T11:27:48Z",
+   "last_seen": "2026-12-10T11:27:48Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge2.xmediaget.com/hls-live/21243460/1/mediaplaylist.m3u8?ai=5000&av=1&s=3acc481e23daa33cf52228883c1cdd946bae87ec018ff168d07e14cc59bcf637&ui=0",
    "site": "ArdaSpor",
