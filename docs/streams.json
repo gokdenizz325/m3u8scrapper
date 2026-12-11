@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-11T09:37:07Z",
- "count": 54,
+ "updated_at": "2026-12-11T11:21:59Z",
+ "count": 55,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21252479/1/mediaplaylist.m3u8?ai=5000&av=1&s=ad12d2176e47e21082b2b9f61abe942985b35ed0747a667eb6902522aa59a3e8&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21252479/1/mediaplaylist.m3u8?s=ad12d2176e47e21082b2b9f61abe942985b35ed0747a667eb6902522aa59a3e8&t=1796988125008&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/red-stars-up-country-lions-futbol-2026-12-11",
+   "first_seen": "2026-12-11T11:21:59Z",
+   "last_seen": "2026-12-11T11:21:59Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge9.xmediaget.com/hls-live/21249910/1/mediaplaylist.m3u8?ai=5000&av=1&s=aef971d03366d3ad93be67a5c05d5876977add30bd8dc0577d666f243777bd60&ui=0",
    "site": "ArdaSpor",
