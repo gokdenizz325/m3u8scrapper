@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-12T08:37:35Z",
- "count": 61,
+ "updated_at": "2026-12-12T10:06:49Z",
+ "count": 62,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21260964/1/mediaplaylist.m3u8?ai=5000&av=1&s=5bdf5f67177f7e96d13b353202268035434fe4c978e5847fe907467275ead6f7&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21260964/1/mediaplaylist.m3u8?s=5bdf5f67177f7e96d13b353202268035434fe4c978e5847fe907467275ead6f7&t=1797070016068&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/madura-united-isenmulang-kalteng-futbol-2026-12-12",
+   "first_seen": "2026-12-12T10:06:49Z",
+   "last_seen": "2026-12-12T10:06:49Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge9.xmediaget.com/hls-live/21260485/1/mediaplaylist.m3u8?ai=5000&av=1&s=98d3b30c5c9647f740a6618d51604238c878091b2ef6ba773b1073a7ddb13b61&ui=0",
    "site": "ArdaSpor",
