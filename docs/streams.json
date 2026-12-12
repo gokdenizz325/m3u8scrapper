@@ -1,7 +1,18 @@
 {
- "updated_at": "2026-12-12T01:00:09Z",
- "count": 57,
+ "updated_at": "2026-12-12T02:49:50Z",
+ "count": 58,
  "streams": [
+  {
+   "key": "https://edge2.xmediaget.com/hls-live/21258599/1/mediaplaylist.m3u8?ai=5000&av=1&s=91afa2783b7fd5965bfa5fc8ad79318e2541e4a61b430b18f2d8360d0e7e77da&ui=0",
+   "site": "ArdaSpor",
+   "name": "",
+   "url": "https://edge2.xmediaget.com/hls-live/21258599/1/mediaplaylist.m3u8?s=91afa2783b7fd5965bfa5fc8ad79318e2541e4a61b430b18f2d8360d0e7e77da&t=1797043795819&ai=5000&av=1&ui=0",
+   "page": "https://ardaspor43.top/canli-mac/unam-bayanlar--club-america-bayanlar--futbol-2026-12-12",
+   "first_seen": "2026-12-12T02:49:50Z",
+   "last_seen": "2026-12-12T02:49:50Z",
+   "alive": true,
+   "hits": 1
+  },
   {
    "key": "https://edge8.xmediaget.com/hls-live/21258050/1/mediaplaylist.m3u8?ai=5000&av=1&s=4f790a35681bdeab857707937b3019ddd1e5db3a6ca8bb935c0d5bcb0935c9c1&ui=0",
    "site": "ArdaSpor",
